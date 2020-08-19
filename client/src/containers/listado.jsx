@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { URL } from '../../config'
+import { URL } from '../../config' // me tengo q traer la url q va cambiando dependiendo del entorno
 import { Link } from 'react-router-dom'
 const Listado = () => {
     console.log("la url es",URL)

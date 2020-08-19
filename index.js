@@ -1,5 +1,4 @@
 const express = require('express')
-const cors = require('cors')
 const config = require('./config')
 
 const path = require('path')
@@ -8,8 +7,11 @@ const path = require('path')
 const app = express();
 
 app.use(express.json())
-
+// si estoy trabajando en mi pc esto se activa ya que ahi un .env,
+//en cambio en el server no ahi asi que no se activa
+// esto desactiva el cors para el puerto 8080 asi puedo hacer peticiones a este servidor dsde ese puerto en desarollo
 if(config.env === 'development'){
+    const cors = require('cors')
     var allowedOrigins = ['http://localhost:8080'];
     app.use(cors({
         origin: function(origin, callback){
@@ -23,17 +25,16 @@ if(config.env === 'development'){
       }));
 }
 
-//Serve the static files from the React app
+//sirve mi carpeta dist creada por webpack
 app.use(express.static(path.join(__dirname, 'client/dist')));
 
-// An api endpoint that returns a short list of items
 app.get('/api/getList', (req,res) => {
     var list = ["item1", "item2", "item3"];
     res.json(list);
     console.log('Sent list of items');
 });
 
-// Handles any requests that don't match the ones above
+// sirve el html a cualquier otro endpoint
 app.get('*', (req,res) =>{
     res.sendFile(path.join(__dirname+'/client/dist/index.html'));
 });
