@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import config from '../../config'
+import { URL } from '../../config'
 import { Link } from 'react-router-dom'
-
 const Listado = () => {
-    const URL = config.env === 'development' ? 'http://localhost:5000' : ''
     console.log("la url es",URL)
 
     const [state, setState] = useState()
-    console.log("el proceso", config)
     useEffect(() => {
         fetch(`${URL}/api/getList`)
             .then(function (response) {
