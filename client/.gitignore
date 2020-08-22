@@ -81,3 +81,6 @@ dist/
 .env
 # firebase files
 firebase/
+
+initialState.js
+maestrias.js

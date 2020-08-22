@@ -1,0 +1,100 @@
+header{
+    border-bottom: solid 1px rgb(65, 113, 214);
+}
+
+.titleContainer{
+    display: flex;
+    align-items: center;
+    background-color: #5383e8;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 0px 15px;
+}
+.titleContainer p{
+    margin: 0px;
+}
+
+.header__juegos{
+    width: 100%;
+    height: 40px;
+    background-color: #232f46;
+    color: #9c9c9c;
+}
+.header__unJuego{
+    width: 100%;
+    height: 48px;
+    background-color: #5383e8 ;
+    color: #9c9c9c;
+
+}
+.alert{
+    height: 40px;
+    background-color: #294174;
+}
+.juegos{
+    height: 40px;
+    display: flex;
+    flex-direction: row;
+}
+.juegos__ul{
+    height: 40px;
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    list-style-type: none;
+}
+.juegos__ul li{
+    font-size: 12px;
+    margin-left: 8px;
+    margin-right: 10px;
+}
+.juegos__ul li a {
+    font-weight: thin;
+    font-family: Roboto,Noto sans kr,"Apple SD Gothic Neo",Malgun Gothic,sans-serif !important;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: #fff;
+    opacity: 0.8;
+    text-decoration: none;
+
+}
+.juegos__ul li a img {
+    margin-right: 10px;
+    width: 25px;
+}
+
+.header__unJuego ul{
+    height: 48px;
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    list-style-type: none;
+}
+.menu__item{
+    margin-left: 30px;
+}
+.menu__item > a{
+    padding-top: 13px;
+    padding-bottom: 13.5px;
+    font-size: 15px;
+    font-weight: 200;
+    text-decoration: none;
+    color: #fff;
+    opacity: 0.6;
+    border-bottom: 3px solid transparent
+}
+
+// un juego
+
+.active > a, .menu__item:hover > a {
+    opacity: 1;
+    border-bottom-color: rgb(255, 255, 255);
+}

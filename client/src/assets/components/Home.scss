@@ -1,0 +1,27 @@
+body{
+    background-color: #5383e8;
+
+}
+
+.home{
+    background-color: #5383e8;
+    min-height: 448px; // numero tan raro fue lo que me dieron los calculos para mi monitor
+    width: 100%;
+}
+.home__logoContainer{
+    margin-top: 32px;
+    margin-bottom: 24px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+}
+.home__logoContainer img{
+    height: 100%;
+}
+
+
+// form 
+.form__summonerName{
+    margin: 0px 27%;
+    position: relative;
+}

@@ -1,0 +1,28 @@
+.footer{
+    width: 80%; //  ACA VA EL RESPONSIVE!!!!!
+    padding: 0px 10% ; //  ACA VA EL RESPONSIVE!!!!!
+    height: 120px;
+    background-color: #e3e3ee;
+    color: #333333;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    // justify-content: center;
+    // align-content: flex-start;
+}
+.footer__ul{
+    font-size: 12px;
+}
+.footer__ul-ul{
+    padding: 0px;
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+}
+.footer__ul-ul li{
+    margin-right: 10px;
+}
+.footer__home{
+    background-color: #5383e8;
+    color: #ffffff;
+}

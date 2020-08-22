@@ -1,0 +1,15 @@
+primary #5383e8 contraparte #232f46
+otro #b3cdff
+color de texto seleccionado #1f8ecd
+color de texto no seleccionado #555e5e
+
+texto de lso inputs #9b9b9b
+
+blanco #fff
+
+no seleccionado #e3e3e3 color no seleccionado #9c9c9c
+
+font-family: "Helvetica Neue","Helvetica","Arial","Verdana","sans-serif",Dotum;
+}
+
+svg icono del lol https://opgg-gnb.akamaized.net/static/images/icons/img-navi-lol-white.svg

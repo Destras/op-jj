@@ -1,0 +1,54 @@
+campeones
+http://ddragon.leagueoflegends.com/cdn/10.16.1/data/en_US/champion.json
+http://ddragon.leagueoflegends.com/cdn/10.16.1/data/en_US/champion/Aatrox.json
+
+champion assets
+http://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg // el 0 determina el numero de skin que viene el el json
+
+Champion Loading Screen Assets
+http://ddragon.leagueoflegends.com/cdn/img/champion/loading/Aatrox_0.jpg
+
+cuadrados img
+http://ddragon.leagueoflegends.com/cdn/10.16.1/img/champion/Aatrox.png
+
+pasiva icon
+http://ddragon.leagueoflegends.com/cdn/10.16.1/img/passive/Anivia_P.png
+
+hability icon
+http://ddragon.leagueoflegends.com/cdn/10.16.1/img/spell/FlashFrost.png
+
+items
+http://ddragon.leagueoflegends.com/cdn/10.16.1/data/en_US/item.json
+
+item assets
+http://ddragon.leagueoflegends.com/cdn/10.16.1/img/item/1001.png
+
+Summoner Spells
+http://ddragon.leagueoflegends.com/cdn/10.16.1/data/en_US/summoner.json
+summoner spells assets
+http://ddragon.leagueoflegends.com/cdn/10.16.1/img/spell/SummonerFlash.png
+
+
+Profile Icons
+http://ddragon.leagueoflegends.com/cdn/10.16.1/data/en_US/profileicon.json
+http://ddragon.leagueoflegends.com/cdn/10.16.1/img/profileicon/685.png
+
+
+Scoreboard Icons (version 5.5.1)
+http://ddragon.leagueoflegends.com/cdn/5.5.1/img/ui/champion.png
+http://ddragon.leagueoflegends.com/cdn/5.5.1/img/ui/items.png
+http://ddragon.leagueoflegends.com/cdn/5.5.1/img/ui/minion.png
+http://ddragon.leagueoflegends.com/cdn/5.5.1/img/ui/score.png
+http://ddragon.leagueoflegends.com/cdn/5.5.1/img/ui/spells.png
+
+Las Ligas
+
+bronze
+challenger
+diamond
+gold
+grandmaster
+iron
+master
+platinum
+silver

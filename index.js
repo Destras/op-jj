@@ -13,22 +13,12 @@ app.use(express.json())
 // no se bro supeustamente deberia andar
 // si estoy trabajando en mi pc esto se activa ya que ahi un .env,
 //en cambio en el server no hay asi que no se activa
-// esto desactiva el cors para el puerto 8080 asi puedo hacer peticiones a este servidor dsde ese puerto en desarollo
-
 if(config.env === 'development'){
-    const cors = require('cors')
-    console.log('mode development')
-    var allowedOrigins = ['http://localhost:8080','http://localhost:5000'] // no olvidarse poner bien los puertos....
-    app.use(cors({
-        origin: function(origin, callback){
-          if(allowedOrigins.indexOf(origin) === -1){
-            var msg = 'The CORS policy for this site does not ' +
-                      'allow access from the specified Origin.';
-            return callback(new Error(msg), false);
-          }
-          return callback(null, true)
-        }
-      }));
+    app.use(function(req, res, next) {
+        res.header("Access-Control-Allow-Origin", "*");
+        res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+        next();
+    });
 }
 
 //sirve mi carpeta dist creada por webpack

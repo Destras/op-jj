@@ -1,0 +1,50 @@
+
+.input__basic{
+    border-radius: 3px;
+    display: block;
+    line-height: 17px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: rgb(155, 155, 155);
+    box-sizing: border-box;
+    outline: none;
+    text-align: center;
+}
+
+// unitarios de cada iput
+.input__home{
+    margin: 0px;
+    width: 100%;
+    box-shadow: rgba(0, 0, 0, 0.19) 0px 2px 2px 0px;
+    padding: 15px 150px 18px 17px;
+    border-width: initial;
+    border-style: none;
+    border-color: initial;
+    border-image: initial;
+}
+
+.input__homeButton{
+    color: #ffffff;
+    border-radius: 3px;
+    display: flex;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    height: 30px;
+    margin: 10px 10px 0px 0px;
+    padding: 0px;
+    border-width: initial;
+    border-style: none;
+    border-color: initial;
+    border-image: initial;
+    cursor: pointer;
+    background-color: #7ecaf7;
+    width: 50px;
+    display: flex;
+    font-size: bold;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 20px;
+    padding-right: 5px;
+}
