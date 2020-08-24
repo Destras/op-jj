@@ -3,7 +3,6 @@ import '../assets/components/Footer.scss'
 
 const Footer = (props) => {
     const {type} = props
-    console.log(type)
     return (
         <footer className={`footer ${type}` }>{/* esto es para q cambie al color azul cuando este en home */}
             <div className='footer__ul'>

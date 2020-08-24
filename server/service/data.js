@@ -35,7 +35,7 @@ const userToId = async (user) => {
 class DataService {
     //https://la2.api.riotgames.com/lol/match/v4/matchlists/by-account/${id.accountId} // te trae las partidas //trae el gameId
     //https://la2.api.riotgames.com/lol/match/v4/matches/${gameId} // una partida en particular
-
+    ///lol/match/v4/timelines/by-match/{matchId} me trae el timeline (que paso por minuto)
 
     async getUserMaestries(user) {
         try {

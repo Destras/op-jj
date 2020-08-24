@@ -11,7 +11,20 @@ header{
     font-weight: 900;
     padding: 0px 15px;
 }
-.titleContainer p{
+.header__game--active{
+    background-color: #5383e8;
+    display: flex;
+    align-content: center;
+    height: 100%;
+    opacity: 1;
+
+}
+.header__game--active a{
+    opacity: 1;
+}
+.titleContainer a{
+    color: #fff;
+    text-decoration: none;
     margin: 0px;
 }
 
@@ -49,8 +62,8 @@ header{
 }
 .juegos__ul li{
     font-size: 12px;
-    margin-left: 8px;
-    margin-right: 10px;
+    padding-left: 8px;
+    padding-right: 10px;
 }
 .juegos__ul li a {
     font-weight: thin;

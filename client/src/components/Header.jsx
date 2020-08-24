@@ -9,11 +9,13 @@ const Header = () => {
             <section className='header__juegos'>
                 <div className='juegos'>
                     <div className='titleContainer'>
-                        <p>OP.JJ</p>
+                        <Link to='/'>
+                            <p>OP.JJ</p>
+                        </Link>
                     </div>
                     <nav>
                         <ul className='juegos__ul'>
-                            <li>
+                            <li className='header__game--active'>
                                 <Link to='/'>
                                     <img src="https://opgg-gnb.akamaized.net/static/images/icons/img-navi-lol-white.svg" alt="lol"/>
                                     <span>League of Legends</span>

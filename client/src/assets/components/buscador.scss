@@ -8,7 +8,11 @@
     color: rgb(155, 155, 155);
     box-sizing: border-box;
     outline: none;
-    text-align: center;
+}
+
+.sacarBordesRadius{
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px ;
 }
 
 // unitarios de cada iput
@@ -24,7 +28,6 @@
 }
 
 .input__homeButton{
-    color: #ffffff;
     border-radius: 3px;
     display: flex;
     position: absolute;
@@ -33,10 +36,7 @@
     height: 30px;
     margin: 10px 10px 0px 0px;
     padding: 0px;
-    border-width: initial;
     border-style: none;
-    border-color: initial;
-    border-image: initial;
     cursor: pointer;
     background-color: #7ecaf7;
     width: 50px;
@@ -47,4 +47,8 @@
     text-align: center;
     font-size: 20px;
     padding-right: 5px;
+}
+.input__homeButton a {
+    color: #ffffff;
+    text-decoration: none;
 }

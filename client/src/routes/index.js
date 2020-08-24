@@ -4,6 +4,9 @@ import { Switch, Route, BrowserRouter } from 'react-router-dom'
 import Layout from '../components/layout'
 import Home from '../containers/home'
 import Listado from '../containers/listado'
+import Summoner from '../containers/Summoner'
+import Multi from '../containers/Multi'
+
 
 import '../assets/app.scss'
 
@@ -12,7 +15,10 @@ const App = () => (
         <Switch>
             <Route exact path="/" component={Home} />
             <Layout>
-                <Route path="/listado" component={Listado} />
+                <Route exact path="/listado" component={Listado} />
+                <Route path="/summoner" component={Summoner} />
+                <Route path="/multi" component={Multi} />
+
             </Layout>
         </Switch>
     </BrowserRouter>
