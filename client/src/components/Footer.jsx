@@ -18,7 +18,8 @@ const Footer = (props) => {
                 </ul>
             </div>
             <div className='footer__info'>
-                © 2012-2020 OP.GG. OP.GG isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. League of Legends © Riot Games, Inc.
+                Esta es una copia de OP.GG con único propósito de practicar mis habilidades de desarrollo con ningun proposito de engañar a nadie<br />
+                © 2020-2020 OP.JJ. OP.jj isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. League of Legends © Riot Games, Inc.
             </div>
         </footer>
     )
