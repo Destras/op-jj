@@ -1,5 +1,5 @@
 const config = {
-    env: 'development', // esto es necesario ya que el proxy no me anda
+    env: 'deployment', // esto es necesario ya que el proxy no me anda
     idioma: "es_AR",
     version: "10.16.1", //https://ddragon.leagueoflegends.com/api/versions.json aca se chequea
     userEjemplo: "3YeoNCgZGDQfyQSracOZB6H_38EzFG4s4O-BciSQBG3EIw"

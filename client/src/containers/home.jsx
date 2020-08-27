@@ -18,7 +18,7 @@ const Home = () => {
     // localStorage.setItem('recientes', data)
     // const data2 = JSON.stringify([{ name: 'juan', fav: true }, { name: 'pedro', fav: true }])
     // localStorage.setItem('historial', data2)
-    
+    // localStorage.clear()
     const [recientes, setRecientes] = useState([])
     const [historial, setHistorial] = useState([])
     const [mirando, setMirando] = useState(true)
@@ -29,8 +29,14 @@ const Home = () => {
     }
     useEffect(() => {
         // agregar la data al recientes
-        setRecientes(JSON.parse(localStorage.getItem('recientes')))
-        setHistorial(JSON.parse(localStorage.getItem('historial')))
+        const recientesStorage = JSON.parse(localStorage.getItem('recientes'))
+        const historialStorage = JSON.parse(localStorage.getItem('historial'))
+        if(recientesStorage !== null && recientesStorage !== undefined){
+            setRecientes(recientesStorage)
+        }
+        if(historialStorage !== null && historialStorage !== undefined){
+            setHistorial(historialStorage)
+        }
         document.body.addEventListener("click", (event) => {
             if (event.target.id === 'home' || event.target.id === 'logo' || event.target.id === 'fotoLogo') {
                 document.getElementById('historial').style.visibility = 'hidden'
@@ -99,7 +105,8 @@ const Home = () => {
     }
     const handleFormClick = () => {
         event.preventDefault();
-
+        /////////////////////////////////////////////////////////////////////////////
+        // HACER QUE CON EL CLICK GUARDAR EN LOCALHOST FAVORITOS EL QUE BUSCO
 
     }
     const handleChange = (event) => {
@@ -130,7 +137,7 @@ const Home = () => {
                         id='form__button'
                         onClick={handleFormClick}
                         className='input__homeButton'>
-                        <Link to={location => { // por q peudo mandar una funcio nq retorna un string a dodne queiro ir
+                        <Link to={location => { // por q puedo mandar una funcion q retorna un string a dodne quiero ir
                             // pongo + entre las palabras sacando las , y los espacios y me qeuda dodne buscar
                             const ir = input.split(',').map((item) => item.trim())
                             if (ir.length > 1) {
