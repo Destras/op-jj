@@ -1,0 +1,95 @@
+.partida__container{
+    margin-top: 8px;
+}
+
+.unapartida__container{
+    display: flex;
+    flex-direction: row;
+    border: 1px solid #cdd2d2;
+    position: relative;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    height: 98px;
+}
+.gameType{
+    font-weight: bold;
+    width: 70px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.separador__unch{
+    height: 2px;
+    width: 27px;
+    background-color:#99b9cf;
+}
+.ch__relevant__information{
+    display: flex;
+    flex-direction: column;
+}
+.game__info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    text-align: center;
+    font-size: 11px;
+    color: #555;
+    line-height: 16px;
+}
+.unaPartida__imgyo{
+    width: 46px;
+    height: 46px;
+    vertical-align: middle;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.champion__centrar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.flex__column{
+    display: flex;
+    flex-direction: column;
+    margin-left: 4px;
+}
+.spell{
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.runas__img{
+    border-radius: 50%;
+}
+.blacki{
+    background: #000;
+}
+.fotos__container{
+    display: flex;
+    flex-direction: row;
+}
+.ch__kda__container{
+    width: 113px;
+    display: flex;
+    flex-direction: column;
+    color: #555e5e;
+    font-size: 15px;
+    font-weight: bold;
+}
+.ch__KDARatio{
+    color: #353a3a;
+    font-size: 12px;
+}
+.ch__KDARatio__span{
+    color: #555e5e;
+
+}
+.color__rojo{
+    
+    color: #c6443e;
+}

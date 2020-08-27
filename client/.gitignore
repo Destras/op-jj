@@ -81,3 +81,10 @@ dist/
 .env
 # firebase files
 firebase/
+
+# initialState.js
+# maestrias.js
+# champions.js
+
+runas.js
+src/summonerSpells.jsx

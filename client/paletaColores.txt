@@ -13,3 +13,4 @@ font-family: "Helvetica Neue","Helvetica","Arial","Verdana","sans-serif",Dotum;
 }
 
 svg icono del lol https://opgg-gnb.akamaized.net/static/images/icons/img-navi-lol-white.svg
+http://ddragon.leagueoflegends.com/cdn/10.16.1/data/en_US/summoner.json summoner spells
