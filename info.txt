@@ -1,0 +1,5 @@
+8100, key: Domination
+8300, key: Inspiration
+8000, key: Precision
+8400, key: Resolve
+8200, key: Sorcery
