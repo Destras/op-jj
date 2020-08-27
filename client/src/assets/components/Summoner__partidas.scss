@@ -1,0 +1,191 @@
+.Summoner__partidas__container{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.partidas__box{
+    position: relative;
+    border: 1px solid #cdd2d2;
+    margin-bottom: -1px;
+    height: 32px;
+}
+// MENU 
+.summoner__partidas__menu{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #555e5e;
+    background-color: #f2f2f2;
+}
+.summoner__partidas__menu__nav{
+    display: flex;
+    flex-direction: row;
+    width: 60%;
+    justify-content: space-around;
+    height: 90%;
+}
+.summoner__partidas__menu__nav div{
+    cursor: pointer;
+    height: 100%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.summoner__partidas__menu__nav div:not(.summoner__partidas__menu__nav--active):hover{
+    color: #242929;
+}
+.summoner__partidas__menu__nav--active{
+    color: #1f8ecd;
+    font-weight: bold;
+    border-bottom: 3px solid #1f8ecd;
+}
+.summoner__partidas__menu__input__Wraper{
+    height: 99%;
+    width: 20%;
+    position: relative;
+    background-color: #f2f2f2;
+    // border-bottom: 1px solid #cdd2d2;
+}
+.summoner__partidas__menu__input__Wraper input{
+    display: block;
+    width: 80%;
+    padding-right: 10%;
+    height: 97%;
+    color: #999;
+    font-size: 13px;
+    border: none;
+    outline: none;
+    background-color: #f2f2f2;
+}
+.summoner__partidas__menu__input__Wraper img{
+    position: absolute;
+    right: 5%;
+    top: 30%;
+    cursor: pointer;
+
+}
+.bordeIquierdaPartidas{
+    border-left:1px solid #cdd2d2 ;
+}
+
+//////
+
+//partidas__info__general{
+.partidas__info__general{
+    border: 1px solid #cdd2d2;
+    box-shadow: 0 1px #dcdfdf;
+    background-color: #e3e3ee;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: row;
+    height: 155px;
+}
+.info__donutChart{
+    border-right:1px solid #cdd2d2 ;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.info__donutChart__total{
+    font-size: 12px;
+    color: #666666;
+    margin-left: 30px;
+}
+.donutChart__info{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+}
+.donutChart__info__text{
+    text-align: center;
+    color: #353a3a;
+    font-size: 16px;
+    margin-right: 30px;
+    margin-bottom: 12px;
+}
+.donutChart__info__text__KDA{
+    font-size: 11px;
+}
+.partidas__info__nosequees{
+    padding: 16px 0px 16px 16px;
+    border-right:1px solid #cdd2d2 ;
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.partidas__info__posiciones{
+    width: 30%;
+    padding: 16px 0px 10px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+}
+.partidas__info__posiciones > span{
+    font-size: 12px;
+        color: #666;
+}
+.partidas__info__unCh{
+    display: flex;
+    flex-direction: row;
+    height: 34px;
+    // margin-left: 20px;
+}
+.partidas__info__unCh__info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 14px;
+    color: #333333;
+    margin-left: 7px;
+
+}
+.partidas__info__unCh__info__detalles{
+    font-size: 11px;
+}
+.partidas__info__unCh__img{
+    width: 34px;
+    border-radius: 50%;
+}
+.ch__detalles{
+    margin-right: 4px;
+    font-weight: bold;
+}
+.ch__kdaPromedio{
+    font-weight: bold;
+    margin-left: 7px;
+    border-left: 1px solid #e0e3e3;
+}
+.partidas__info__posiciones__img{
+    width: 37px;
+    height: 37px;
+}
+.posiciones__container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.posiciones__container__info{
+    display:flex;
+    flex-direction: column;
+}
+
+.posiciones__container__info__mini{
+    font-size: 11px;
+    color: #666666
+}
+.posiciones__azulito{
+    color: #1f8ecd;
+    font-weight: bold;
+    
+}

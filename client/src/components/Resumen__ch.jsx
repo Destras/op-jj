@@ -1,0 +1,39 @@
+import React, {useEffect} from 'react'
+import '../assets/components/Resumen_ch.scss'
+
+const Resumen_ch = ( props ) => {
+    const { chName, cs, KDA, partidas, ganadasPorcentaje } = props
+    useEffect(()=>{
+        //si la taasa de victorias es mayor a 75 se lo pongo con un color rojo hermoso
+        if(ganadasPorcentaje > 75){
+            document.getElementById(`${chName}porsentaje`).classList.add('ch__resumen__victorias')
+        }
+        if(Number(KDA[0].split(':')[0]) >= 4 && Number(KDA[0].split(':')[0]) < 7 ){
+            document.getElementById(chName).classList.add('ch__resumen__KDA__azulito')
+        }
+        if(Number(KDA[0].split(':')[0]) > 7){
+            document.getElementById(chName).classList.add('ch__resumen__KDA__amarelo')
+        }
+    })
+    return (
+        <div className='resumen__ch'>
+            <div className='ch__img__container'>
+                <img className='ch__img' src={`http://ddragon.leagueoflegends.com/cdn/10.16.1/img/champion/${chName}.png`} alt="foto campeon"/>
+            </div>
+            <div className='flexi ch__name'>
+                <span className='ch__name__name'>{chName}</span>
+                <span className='ch__resumen__doce'> CS {cs[0]} ({cs[1]})</span>
+            </div>
+            <div className='flexi ch__kda'>
+                <span id={chName} className='ch__resumen__KDA' >{KDA[0]} KDA</span>
+                <span className='ch__resumen__doce'>{KDA[1]}</span>
+            </div>
+            <div className='flexi ch__partidas'>
+                <span id={`${chName}porsentaje`} className='ch__resumen__ganadas'>{ganadasPorcentaje}%</span>
+                <span className='ch__resumen__once'>{partidas} jugado</span>
+            </div>
+        </div>
+    )
+}
+
+export default Resumen_ch

@@ -1,0 +1,35 @@
+.donutchart-track{
+    fill: transparent;
+    stroke: rgb(31, 142, 205);//rgb(31, 142, 205)
+    stroke-width: 26;
+  }
+  .donutchart-indicator { // rgb(238, 90, 82);
+    fill: transparent;
+    stroke:rgb(238, 90, 82) ;
+    stroke-width: 26;
+    stroke-dasharray: 0 10000;
+    transition: stroke-dasharray .3s ease;
+  }
+  
+  .donutchart {
+    margin: 0 auto;
+    border-radius: 50%;
+    display: block;
+  }
+  
+  
+  .donutchart-text{
+    font-family: "Helvetica Neue","Helvetica","Arial","Verdana","sans-serif",Dotum;;
+    // fill: #607580;
+    color: #555;
+  }
+  .donutchart-text-val{
+      margin-top: 20px;
+    font-size:14px;
+  }
+  .donutchart-text-percent{
+    font-size:14px;
+  }
+  .donutchart-text-label{
+    font-size:9px;
+  }

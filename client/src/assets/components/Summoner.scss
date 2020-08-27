@@ -1,0 +1,171 @@
+.summoner__page{
+    background-color: #e3e3ee;
+    min-height: 70vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 300px 690px auto;
+    grid-template-rows: 30vh 40px auto ;
+    grid-template-areas: 
+        'sheader sheader sheader sheader '
+        ' separador separador separador separador'
+        '. info partidas .'
+    ;
+    column-gap: 13px;
+}
+
+.summoner__header{
+    grid-area: sheader;
+    justify-self: stretch;
+    margin: 0px 15%;
+    display: flex;
+    align-items: center;
+}
+.separador{
+    grid-area: separador;
+    // padding-left: 13.65%;
+    border-bottom: 1px solid #c6cbcb;
+    height: 100%;
+
+}
+.separador > div{
+    height: 100%;
+    width: 72vw;
+    margin: 0px auto;
+    display: flex;
+    flex-direction: row;
+}
+.separador__item{ 
+    height: 98%;
+    width: 84px;
+    font-size: 13px;
+    margin: 0px;
+    border-top: 1px solid #c6cbcb;
+    border-bottom: 1px solid #c6cbcb;
+    background-color: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555e5e;
+    cursor: pointer;
+}
+.separador__item:hover{
+    background-color: #e3e3ee;
+    color: #141717;
+}
+.separador--active{
+    border-bottom: 1px solid #e3e3ee;
+    background-color: #e3e3ee;
+    color: #141717;
+}
+.derecha{
+    border-right: 1px solid #c6cbcb;
+
+}
+.izquierda{
+    border-left: 1px solid #c6cbcb;
+
+}
+
+.summoner__info{
+    grid-area: info;
+}
+.summoner__partidas{
+    grid-area: partidas;
+}
+
+// clases del icono
+
+.summoner__profile__wraper__ligas{
+    position: absolute;
+    top: -40px;
+    left: -20px;
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+}
+.summoner__profile__wraper__ligas li{
+    list-style: none;
+    width: max-content;
+    margin: 0;
+    padding: 3px 4px 2px 4px;
+    margin-right: 8px;
+    background: #e0e3e3;
+    color: #657070;
+    font-size: 11px;
+    border: 1px solid #ced3d3;
+    border-radius: 3px;
+}
+
+.summoner__profile__wraper{
+    position: relative;
+    width: 130px;
+    height: 130px;
+}
+.summoner__info__wraper{
+    height: 100%;
+}
+.summoner__marco{
+    width: 120px;
+    height: 120px;
+    position: absolute;
+    width: auto;
+    z-index: 2;
+}
+.summoner__fotoPerfil{
+    top: 10px;
+    left: 10px;
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    width: auto;
+    z-index: 1;
+}
+.summoner__levelWraper{
+    position: absolute;
+    z-index: 3;
+    bottom: 10px;
+    left: 38px; // numero tan raro por q no lo hice simetrico
+}
+.summoner__levle__txt{
+    position: absolute;
+    z-index: 4;
+    bottom: 14px;
+    left: 48px; // numero tan raro por q no lo hice simetrico
+    color: #eabd56;
+    font-family: Helvetica,AppleSDGothic,"Apple SD Gothic Neo",AppleGothic,Arial,Tahoma;
+    font-size: 14px;
+
+}
+.summoner__txt__info{
+    margin-top: 25%;
+    margin-left: 5%;
+    display: flex;
+    flex-direction: row;
+}
+.summoner__name{
+    font-size: 20px;
+    font-weight: bold;
+    color: #242929;
+}
+
+
+.summoner__fav__wraper{
+    cursor: pointer;
+    margin-left: 20px;
+    padding: 0px 7px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    height: 20px;
+    align-items: center;
+    font-size: 10px;
+    border: 1px solid #c6cbcb;
+    border-radius: 3px;
+    color: #777777;
+}
+.summoner__fav__img{
+    width: 12px;
+}
+.summoner__fav__txt{
+    // margin-top: 2px;
+}

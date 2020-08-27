@@ -1,0 +1,69 @@
+.resumen__ch{
+    height: 53px;
+    display:flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 13px;
+    color: #879292;
+    border-bottom: 1px solid #cdd2d2;
+}
+.flexi{
+    display: flex;
+    flex-direction: column;
+    height: 53px;
+    justify-content: space-evenly;
+}
+
+.ch__resumen__doce{
+    font-size: 12px;
+}
+.ch__resumen__once{
+    font-size: 11px;
+}
+.ch__img__container{
+    // border-radius: 50%;
+    margin-left: 10px;
+    width: 20%;
+
+}
+.ch__name{
+    width: 31%;
+
+}
+.ch__kda{
+    width: 30%;
+    display: flex;
+    align-items: center;
+}
+.ch__partidas{
+    width: 19%;
+    
+}
+.ch__img{
+    width: 45px;
+    border-radius: 50%;
+
+}
+
+.ch__name__name{
+    color: #555e5e;
+    font-weight: bold;
+}
+.ch__resumen__victorias{
+    color: #c6443e;
+}
+.ch__resumen__KDA{
+    font-weight: bold;
+}
+.ch__resumen__ganadas{
+    font-weight: bold;
+    text-align: center;
+
+}
+.ch__resumen__KDA__azulito{
+    color: #1f8ecd;
+}
+.ch__resumen__KDA__amarelo{
+    color: #e19205;
+}
