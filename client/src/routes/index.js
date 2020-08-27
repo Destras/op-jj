@@ -4,8 +4,8 @@ import { Switch, Route, BrowserRouter } from 'react-router-dom'
 import Layout from '../components/layout'
 import Home from '../containers/home'
 import Listado from '../containers/listado'
-import Summoner from '../containers/Summoner.jsx'
-import Multi from '../containers/Multi.jsx'
+import Summoner from '../containers/summoner.jsx'
+import Multi from '../containers/multi.jsx'
 
 
 import '../assets/app.scss'
