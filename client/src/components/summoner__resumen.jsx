@@ -16,7 +16,7 @@ import sinLiga from '../assets/static/ligas/sinLiga.png'
 import '../assets/components/Summoner__resumen.scss'
 
 const Summoner__resumen = (props) => {
-    const { estado } = props
+    const { estado, historialAcum } = props
     const [fotoSolo, setFotoSolo] = useState(sinLiga)
     const [fotoFlex, setFotoFlex] = useState(sinLiga)
     const [ligasolo, setligasolo] = useState()
@@ -126,46 +126,6 @@ const Summoner__resumen = (props) => {
         }
         
     },[])
-    const estadoFalse = {
-        'chName': 'Aatrox' ,
-        'cs': [191.65, 6.7] ,
-        'KDA': ['4.1:1','4.0 / 8.5 / 5.8'] ,
-        'partidas':   5 ,
-        'ganadasPorcentaje': 30
-    }
-    const arrEstadoFalos = [
-        {
-            'chName': 'Aatrox' ,
-            'cs': [141.62, 2.7] ,
-            'KDA': ['7.1:1','4.0 / 4.5 / 10.8'] ,
-            'partidas':   14 ,
-            'ganadasPorcentaje': 80
-        },{
-            'chName': 'Azir' ,
-            'cs': [200.65, 6.7] ,
-            'KDA': ['10.1:1','4.0 / 7.5 / 5.8'] ,
-            'partidas':   21 ,
-            'ganadasPorcentaje': 56
-        },{
-            'chName': 'Cassiopeia' ,
-            'cs': [4.65, 7.8] ,
-            'KDA': ['4.1:1','4.0 / 4.5 / 5.8'] ,
-            'partidas':   7 ,
-            'ganadasPorcentaje': 21
-        },{
-            'chName': 'Heimerdinger' ,
-            'cs': [4.65, 7.8] ,
-            'KDA': ['23.1:1','2.0 / 1.5 / 7.8'] ,
-            'partidas':   112 ,
-            'ganadasPorcentaje': 21
-        },{
-            'chName': 'Lulu' ,
-            'cs': [4.65, 7.8] ,
-            'KDA': ['3.1:1','4.0 / 4.5 / 5.8'] ,
-            'partidas':   84 ,
-            'ganadasPorcentaje': 95
-        }
-    ]
     return(
         <section className='summoner__resumen__container'>
             {ligasolo ? 
@@ -219,7 +179,7 @@ const Summoner__resumen = (props) => {
                     <div className='resumen__selector--normal'>Clasificatoria Flexible</div>
                 </div>
                 <div className='resumen__partidas__historial'>
-                    {arrEstadoFalos.map((item)=>{
+                    {historialAcum.map((item)=>{
                     return  <Resumen_ch key={item.chName} {...item} ></Resumen_ch>
                     })}
                 </div>

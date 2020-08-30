@@ -17,12 +17,12 @@ function dataAPI(app) {
     router.get('/:user', async (req, res) => {
         const { user } = req.params
         try {
-            const response = await dataService.getUserMaestries(user)
+            const response = await dataService.getPartidas(user)
             res.status(200).json({
                 data: response, // importante el .data
                 message: 'info del user'
             })
-            console.log('buena')
+            console.log('info enviada')
         } catch (error) {
             console.error(error)
         }

@@ -13,4 +13,4 @@ const summonerSpells = {21: "SummonerBarrier",
  32: "SummonerSnowball",
  12: "SummonerTeleport"}
 
- export default summonerSpells
+module.exports = summonerSpells

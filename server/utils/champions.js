@@ -1,3 +1,4 @@
+//id de los campeones y su respectivo campeon (en el json del lol me trae los keys pero necesito los values para las imgs)
 const champions = {
     "266": "Aatrox",
     "103": "Ahri",
@@ -150,4 +151,4 @@ const champions = {
     "142": "Zoe",
     "143": "Zyra"}
 
-export default champions
+module.exports =  champions

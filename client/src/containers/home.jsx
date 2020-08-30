@@ -92,22 +92,26 @@ const Home = () => {
 
     const handleClick = (tipo) => {
         setMirando(tipo) //form--active
-        const reciente = document.getElementById('recientesClick').classList
-        const historial = document.getElementById('historialClick').classList
+        const reciente1 = document.getElementById('recientesClick').classList
+        const historial2 = document.getElementById('historialClick').classList
         if (tipo === true) {
-            reciente.remove('form--active')
-            historial.add('form--active')
+            reciente1.remove('form--active')
+            historial2.add('form--active')
         } else {
-            reciente.add('form--active')
-            historial.remove('form--active')
+            reciente1.add('form--active')
+            historial2.remove('form--active')
         }
 
     }
     const handleFormClick = () => {
-        event.preventDefault();
-        /////////////////////////////////////////////////////////////////////////////
-        // HACER QUE CON EL CLICK GUARDAR EN LOCALHOST FAVORITOS EL QUE BUSCO
-
+        event.preventDefault()
+        // hago que el que busque lo mando a recientes
+        const ir = input.split(',').map((item) => item.trim()).join('')
+        if(recientes.find((item)=>{
+            return item.name.trim() === ir
+        }) === undefined){
+            localStorage.setItem('recientes', JSON.stringify([...recientes, {name: ir, fav: false}]))
+        }
     }
     const handleChange = (event) => {
         setInput(event.target.value)
@@ -137,11 +141,13 @@ const Home = () => {
                         id='form__button'
                         onClick={handleFormClick}
                         className='input__homeButton'>
-                        <Link to={location => { // por q puedo mandar una funcion q retorna un string a dodne quiero ir
-                            // pongo + entre las palabras sacando las , y los espacios y me qeuda dodne buscar
+                        <Link to={location => {
                             const ir = input.split(',').map((item) => item.trim())
+                            // por q puedo mandar una funcion q retorna un string a donde quiero ir
+                            // pongo + entre las palabras sacando las , y los espacios y me queda dodne buscar
                             if (ir.length > 1) {
-                                return `/multi?sort=${ir.join()}`
+                                //ir.join().split(' ').join('%20') por que el endpoint si tiene espacio lleva el %20 en la url de llol
+                                return `/multi?sort=${ir.join().split(' ').join('%20')}`
                             } else {
                                 return `/summoner?sort=${ir}`
                             }
@@ -163,7 +169,7 @@ const Home = () => {
                                 {recientes.map((item) => {
                                     const favi = item.fav ? favOn : favOff
                                     return (
-                                        <div>
+                                        <div key={item.name}>
                                             <Link to={{
                                                 pathname: "/summoner",
                                                 search: `?sort=${item.name}`,
@@ -180,7 +186,7 @@ const Home = () => {
                                     {historial.map((item) => {
                                         const favi = item.fav ? favOn : favOff
                                         return (
-                                            <div>
+                                            <div key={item.name}>
                                                 <Link to={{
                                                     pathname: "/summoner",
                                                     search: `?sort=${item.name}`,
