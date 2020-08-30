@@ -57,6 +57,13 @@ const Summoner = () => {
     }
     return (
         <div className='summoner__page'>
+            {state ?
+            <div className='noticaisHeader' >{state.estatus2 !== 200
+                ? <div className='noticaisHeader__txt'>Hubo un error de servidor (error), se mostrara una pagina de muestra estática </div>
+                :null
+            }</div>
+            : null    
+        }
             {state
                 ? <div className='summoner__header'>
                     <div className='summoner__profile__wraper'>

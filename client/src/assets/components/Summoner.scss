@@ -4,13 +4,26 @@
     width: 100%;
     display: grid;
     grid-template-columns: auto 300px 690px auto;
-    grid-template-rows: 30vh 40px auto ;
-    grid-template-areas: 
+    grid-template-rows: auto 30vh 40px auto ;
+    grid-template-areas:
+        'noti noti noti noti'
         'sheader sheader sheader sheader '
         ' separador separador separador separador'
         '. info partidas .'
     ;
     column-gap: 13px;
+}
+.noticaisHeader{
+    grid-area: noti;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    line-height: 40px;
+    font-size: 12px;
+}
+.noticaisHeader__txt{
+    height: 40px;
+
 }
 
 .summoner__header{
