@@ -3,7 +3,7 @@ const champions = require('../utils/champions')
 
 // me agarra las partidas jguadas por un summoner y crea json con la info que necesito msotrar
 class PartidasLib {
-    analizarTodo(arrPartidas, user = 'chese890') {
+    analizarTodo(arrPartidas, user = 'personicus') {
 
         const KDAAcum = (array,anotherArr) => {
             const K = array[0] + anotherArr[0]

@@ -30,7 +30,7 @@ const Resumen_ch = ( props ) => {
                 <span className='ch__resumen__doce'>{(KDA[0] / partidas).toFixed('1')}/{(KDA[1] / partidas).toFixed('1')}/{(KDA[2] / partidas).toFixed('1')}</span>
             </div>
             <div className='flexi ch__partidas'>
-                <span id={`${chName}porsentaje`} className='ch__resumen__ganadas'>{ganadasPorcentaje}%</span>
+                <span id={`${chName}porsentaje`} className='ch__resumen__ganadas'>{ganadasPorcentaje.toFixed('0')}%</span>
                 <span className='ch__resumen__once'>{partidas} jugado</span>
             </div>
         </div>

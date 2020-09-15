@@ -28,13 +28,15 @@ const Home = () => {
         document.getElementById('input').classList.add('sacarBordesRadius') // le saco el radius border de abajo que queda feo
     }
     useEffect(() => {
+        document.title = `OP.JJ`
+
         // agregar la data al recientes
         const recientesStorage = JSON.parse(localStorage.getItem('recientes'))
         const historialStorage = JSON.parse(localStorage.getItem('historial'))
-        if(recientesStorage !== null && recientesStorage !== undefined){
+        if (recientesStorage !== null && recientesStorage !== undefined) {
             setRecientes(recientesStorage)
         }
-        if(historialStorage !== null && historialStorage !== undefined){
+        if (historialStorage !== null && historialStorage !== undefined) {
             setHistorial(historialStorage)
         }
         document.body.addEventListener("click", (event) => {
@@ -56,12 +58,12 @@ const Home = () => {
             if (item.name !== quien) return true
             return false
         })
-        if(historial.find((item)=> {return item.name === quien})){
+        if (historial.find((item) => { return item.name === quien })) {
             setHistorial(devolver2)
             localStorage.setItem('historial', JSON.stringify(devolver2))
-        }else{
-            setHistorial([...historial, {name: quien, fav: true}])
-            localStorage.setItem('historial', JSON.stringify([...historial, {name: quien, fav: true}]))
+        } else {
+            setHistorial([...historial, { name: quien, fav: true }])
+            localStorage.setItem('historial', JSON.stringify([...historial, { name: quien, fav: true }]))
         }
     }
     const handleSacar = (quien) => {
@@ -107,10 +109,10 @@ const Home = () => {
         event.preventDefault()
         // hago que el que busque lo mando a recientes
         const ir = input.split(',').map((item) => item.trim()).join('')
-        if(recientes.find((item)=>{
+        if (recientes.find((item) => {
             return item.name.trim() === ir
-        }) === undefined){
-            localStorage.setItem('recientes', JSON.stringify([...recientes, {name: ir, fav: false}]))
+        }) === undefined) {
+            localStorage.setItem('recientes', JSON.stringify([...recientes, { name: ir, fav: false }]))
         }
     }
     const handleChange = (event) => {
@@ -193,9 +195,9 @@ const Home = () => {
                                                 }} key={item.name}>
                                                     <p>{item.name}</p>
                                                 </Link>
-                                                    <img onClick={() => { handleSacarFavoritos(item.name) }} src={deletea2} alt="sacar" />
+                                                <img onClick={() => { handleSacarFavoritos(item.name) }} src={deletea2} alt="sacar" />
                                             </div>
-                                            )
+                                        )
                                     })}
                                 </div>}
                         </div>

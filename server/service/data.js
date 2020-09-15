@@ -33,59 +33,58 @@ const userToId = async (user) => {
     return userIds.data // este es el q voy a usar
 }
 const traerPartida = async (item) => {
-    const resultado = await  axios.get( // trae la liga victorias y esas cosas
-          `https://la2.api.riotgames.com/lol/match/v4/matches/${item.gameId}`,
-          miInit
-      )
-      return(resultado)
-  }
-  // mock data
-  const cuentaInfo = {
-    "name": "chese890",
-    "profileIconId": 4409,
-    "summonerLevel": 325
+    const resultado = await axios.get( // trae la liga victorias y esas cosas
+        `https://la2.api.riotgames.com/lol/match/v4/matches/${item.gameId}`,
+        miInit
+    )
+    return (resultado)
 }
-const liga ={ data:[
-    {
-        "leagueId": "cd63414a-a80f-4fc8-b118-66bd23ae286e",
-        "queueType": "RANKED_SOLO_5x5",
-        "tier": "GOLD",
-        "rank": "III",
-        "summonerId": "ctn5FtwoBB14SjNxZf8lUa_683jPHHschM6zgvOV6-iyOA",
-        "summonerName": "chese890",
-        "leaguePoints": 0,
-        "wins": 308,
-        "losses": 320,
-        "veteran": false,
-        "inactive": false,
-        "freshBlood": false,
-        "hotStreak": false
-    },
-    {
-        "leagueId": "64c2adb2-f1a4-4803-a7d7-cdbf4716f239",
-        "queueType": "RANKED_FLEX_SR",
-        "tier": "SILVER",
-        "rank": "I",
-        "summonerId": "ctn5FtwoBB14SjNxZf8lUa_683jPHHschM6zgvOV6-iyOA",
-        "summonerName": "chese890",
-        "leaguePoints": 100,
-        "wins": 50,
-        "losses": 56,
-        "veteran": false,
-        "inactive": false,
-        "freshBlood": false,
-        "hotStreak": false,
-        "miniSeries": {
-            "target": 3,
-            "wins": 1,
-            "losses": 2,
-            "progress": "WLLNN"
+// mock data
+const cuentaInfo = {
+    "name": "personicus",
+    "profileIconId": 4022,
+    "summonerLevel": 225
+}
+const liga = {
+    data: [
+        {
+            "leagueId": "cd63414a-a80f-4fc8-b118-66bd23ae286e",
+            "queueType": "RANKED_SOLO_5x5",
+            "tier": "GOLD",
+            "rank": "I",
+            "summonerId": "3YeoNCgZGDQfyQSracOZB6H_38EzFG4s4O-BciSQBG3EIw",
+            "summonerName": "personicus",
+            "leaguePoints": 0,
+            "wins": 9,
+            "losses": 27,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": false,
+            "hotStreak": false
         }
-    }
-]}
+    ]
 
+}
+const errorMessageHandlerer = (numero) => {
+    switch (numero) {
+        case 429:
+            return 'Error 429. Se excedió el limite de llamadas a la API. Esperar 2 Minutos'
+        case 500:
+            return 'Error 500. Error interno del ervidor'
+        case 503 :
+            return 'Error 503. Servicio no disponible'
+        case 404:
+            return 404
+        case 403:
+            return 'Error 403. Forbidden request'
+        case 401 :
+            return 'Error 401. La llave de la API esta vencida. Contactarse con un administrador'
+        default:
+            return 404
+    }
+}
 class DataService {
-    constructor(){
+    constructor() {
         this.partidasLib = new PartidasLib
     }
     //https://la2.api.riotgames.com/lol/match/v4/matchlists/by-account/${id.accountId} // te trae las partidas //trae el gameId
@@ -95,8 +94,8 @@ class DataService {
     async getUserMaestries(user) {
         try {
             const id = await userToId(user)
-             // te trae las partidas //trae el gameId
-    //https://la2.api.riotgames.com/lol/match/v4/matches/${gameId}
+            // te trae las partidas //trae el gameId
+            //https://la2.api.riotgames.com/lol/match/v4/matches/${gameId}
             const maestrias = await axios.get(// trae la maestria de campeones
                 `https://la2.api.riotgames.com/lol/champion-mastery/v4/champion-masteries/by-summoner/${id.id}`,
                 miInit
@@ -114,9 +113,9 @@ class DataService {
     }
 
     async getPartidas(user) {
-        try{
+        try {
             //https://la2.api.riotgames.com/lol/summoner/v4/summoners/by-name/Dasant%20Ko para reques con espacio ponerle el %20
-            
+
             const id = await userToId(user)
             const cuentaInfo = {
                 name: id.name,
@@ -133,17 +132,21 @@ class DataService {
             )
             const partidasObject = partidas.data.matches;
             const arrayFetchPartidas = []
-                //minimo 3 que sino no anda
-            for(let i = 0; i < 7; i++){ // cre0 un un array para la cantidad de fetchs que quiero hacer
-                arrayFetchPartidas.push(traerPartida(partidasObject[i]))
+            //minimo 3 que sino no anda
+            for (let i = 0; i < 7; i++) { // creo un un array para la cantidad de fetchs que quiero hacer (para la api de desarrollo solo tengo 20 llamadas por 2 minutos asi q maximo 17(por que necesito otras 3 llamadas para otras cosas))
+                if(partidasObject[i] !== undefined){
+                    arrayFetchPartidas.push(traerPartida(partidasObject[i]))
+                }
             }
             // hago muchso fetchs en paralelo y los espero
             const partida = await Promise.all(arrayFetchPartidas)
             // necesito agarrar la data con cual viene el amigo asi q lo transformo con este map
-            const lasPartidas = partida.map((item)=>{
+            const lasPartidas = partida.map((item) => {
                 return item.data
             })
-            const devolverPartidas = this.partidasLib.analizarTodo(lasPartidas, user)
+            // paso como segundo parametro id.name ya que si le pasas el nombre en minusculas al userToId te trae igual la cuenta, pero en el id.name esta en la forma original asi q le paso ese
+            // ya que necesito su nombre tal cual aparece para buscarlo
+            const devolverPartidas = this.partidasLib.analizarTodo(lasPartidas, id.name)
 
 
             const devolver = {
@@ -152,19 +155,19 @@ class DataService {
                 ...devolverPartidas,
                 estatus2: 200
             }
-            return devolver 
-        }catch (err){ // si algo me tira error mando un estado estatico, asi puedo demostrar lo q hice
+            return devolver
+        } catch (err) { // si algo me tira error mando un estado estatico, asi puedo demostrar lo q hice
             const devolverPartidas = this.partidasLib.analizarTodo(arrFalse.data.arrayPartidas)
-
-            console.log("error del lol",err)
-            console.log('enviado falso')
+            const errorCode = err.message.slice(err.message.length - 3)
+            let errorMessages = errorMessageHandlerer(Number(errorCode))
             const devolver = {
+                errorMessages,
                 cuenta: cuentaInfo,
                 liga: liga.data,
                 ...devolverPartidas,
                 estatus2: false
             }
-            return devolver 
+            return devolver
         }
     }
 }

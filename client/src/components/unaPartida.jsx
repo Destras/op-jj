@@ -164,7 +164,7 @@ const UnaPartida = (props) => {
                 <div className='team__100'>
                     {jugadores.map((item, index) => {
                         if (index < 5) {
-                            return <div key={Object.values(item)} className='contenedor__jugadores'>
+                            return <div key={`${Object.values(item)}${index}`} className='contenedor__jugadores'>
                                 <img className='unJugador__ch__img' src={`http://ddragon.leagueoflegends.com/cdn/10.16.1/img/champion/${Object.values(item)}.png`} alt="plauyer icon" />
                                 <Link to='/' className='unJugador__name__container' to='/'>
                                     <span className='unJugador__ch__name'> {Object.keys(item)} </span>
@@ -176,7 +176,7 @@ const UnaPartida = (props) => {
                 <div className='team__200'>
                 {jugadores.map((item, index) => {
                         if (index >= 5) {
-                            return <div key={Object.values(item)} className='contenedor__jugadores'>
+                            return <div key={`${Object.values(item)}${index}`} className='contenedor__jugadores'>
                                 <img className='unJugador__ch__img' src={`http://ddragon.leagueoflegends.com/cdn/10.16.1/img/champion/${Object.values(item)}.png`} alt="plauyer icon" />
                                 <Link to='/' className='unJugador__name__container' to='/'>
                                     <span className='unJugador__ch__name'> {Object.keys(item)} </span>

@@ -22,7 +22,7 @@ const Summoner__partidas = (props) => {
             case 'JUNGLE': { return jungla }
             case 'MID': { return medio }
             case 'MIDDLE': { return medio }
-            case 'BOTTOM': { return apoyo }
+            case 'BOTTOM': { return tirador }
             case 'NONE' : { return apoyo }
             default: return ''
         }

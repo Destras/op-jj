@@ -6,6 +6,7 @@ import Home from '../containers/home'
 import Listado from '../containers/listado'
 import Summoner from '../containers/summoner'
 import Multi from '../containers/multi'
+import NotFound from '../containers/notFound'
 
 
 import '../assets/app.scss'
@@ -18,7 +19,7 @@ const App = () => (
                 <Route exact path="/listado" component={Listado} />
                 <Route path="/summoner" component={Summoner} />
                 <Route path="/multi" component={Multi} />
-
+                <Route exact path='/notfound' component={NotFound} />
             </Layout>
         </Switch>
     </BrowserRouter>

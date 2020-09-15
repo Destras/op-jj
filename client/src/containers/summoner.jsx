@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useLocation } from "react-router-dom"
+import { useLocation, Redirect } from "react-router-dom"
 import config, { URL } from '../../config'
 
 import initialState from '../../initialState'
@@ -21,6 +21,11 @@ const Summoner = () => {
         fetch(`${URL}/api/lol/${buscar}`)
             .then(data => { return data.json() })
             .then(data => {
+                if(!data.estatus2){
+                    if(data.errorMessages === 404){
+                        <Redirect to='/notfound' />
+                    }
+                }
                 const historialStorage = JSON.parse(localStorage.getItem('historial'))
                 if (historialStorage !== null) {
                     if (historialStorage.find((item) => { return item.name === data.data.cuenta.name }) !== undefined) {
@@ -59,7 +64,10 @@ const Summoner = () => {
         <div className='summoner__page'>
             {state ?
             <div className='noticaisHeader' >{state.estatus2 !== 200
-                ? <div className='noticaisHeader__txt'>Hubo un error de servidor (error), se mostrara una pagina de muestra estática </div>
+                ? <div>
+                    {state.errorMessages === 404 ? <Redirect to='/notfound' />
+                    :<div className='noticaisHeader__txt'>Hubo un error de servidor ({state.errorMessages}), se mostrara una pagina de muestra estática </div>}
+                </div>
                 :null
             }</div>
             : null    
