@@ -1,7 +1,26 @@
 .partida__container{
     margin-top: 8px;
+    transition: height .5s;
+    overflow: hidden; // 107 cada item
 }
-
+.clickMas{ // 53 este
+    margin-top: 7px;
+    cursor: pointer;
+    border: 1px solid #cdd2d2;
+    box-shadow: 0 1px #dcdfdf;
+    background: #f2f2f2;
+    border-radius: 2px;
+    display: block;
+    height: 50px;
+    color: #555e5e;
+    font-size: 13px;
+    line-height: 50px;
+    text-align: center;
+}
+.clickMas:hover{
+    text-decoration:underline ;
+    text-decoration-color: #555e5e;
+}
 .unapartida__container{
     display: flex;
     flex-direction: row;
@@ -222,4 +241,14 @@
 }
 .rotate__180{
     transform:rotate(180deg);
+}
+
+.trampa{
+    position: relative;
+}
+.trampa__lugar{
+    position: absolute;
+    right: 5px;
+    bottom: -17px;
+    font-size: 8px;
 }

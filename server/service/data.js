@@ -80,7 +80,7 @@ const errorMessageHandlerer = (numero) => {
         case 401 :
             return 'Error 401. La llave de la API esta vencida. Contactarse con un administrador'
         default:
-            return 404
+            return 'No se que paso. ERROR FATAL. Que no panda el cunico. Nuestros desarrolladores están trabajando en este problema'
     }
 }
 class DataService {
@@ -147,8 +147,6 @@ class DataService {
             // paso como segundo parametro id.name ya que si le pasas el nombre en minusculas al userToId te trae igual la cuenta, pero en el id.name esta en la forma original asi q le paso ese
             // ya que necesito su nombre tal cual aparece para buscarlo
             const devolverPartidas = this.partidasLib.analizarTodo(lasPartidas, id.name)
-
-
             const devolver = {
                 cuenta: cuentaInfo,
                 liga: liga.data,

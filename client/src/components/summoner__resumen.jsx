@@ -179,8 +179,10 @@ const Summoner__resumen = (props) => {
                     <div className='resumen__selector--normal'>Clasificatoria Flexible</div>
                 </div>
                 <div className='resumen__partidas__historial'>
-                    {historialAcum.map((item)=>{
-                    return  <Resumen_ch key={item.chName} {...item} ></Resumen_ch>
+                    {historialAcum.map((item,index)=>{
+                        if(index < 5){
+                            return  <Resumen_ch key={item.chName} {...item} ></Resumen_ch>
+                        }
                     })}
                 </div>
             </div>

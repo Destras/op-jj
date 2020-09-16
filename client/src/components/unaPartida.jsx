@@ -146,11 +146,11 @@ const UnaPartida = (props) => {
             </div>
             <div className='ch__items__container '>
                 <div className='ch__items'>
-                    {items.map((item) => {
+                    {items.map((item, index) => {
                         if (item === 0) {
-                            return <img key={item} className='item__img' src={opacity} alt="" />
+                            return <img key={`${item}${index}`} className='item__img' src={opacity} alt="" />
                         } else {
-                            return <img key={item} className='item__img' src={`http://ddragon.leagueoflegends.com/cdn/10.16.1/img/item/${item}.png`} alt="icono item" />
+                            return <img key={`${item}${index}`} className='item__img' src={`http://ddragon.leagueoflegends.com/cdn/10.16.1/img/item/${item}.png`} alt="icono item" />
                         }
                     })}
                     <img className='item__img' src={tienda} alt="icono tienda" />

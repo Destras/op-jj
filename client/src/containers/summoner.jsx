@@ -21,11 +21,6 @@ const Summoner = () => {
         fetch(`${URL}/api/lol/${buscar}`)
             .then(data => { return data.json() })
             .then(data => {
-                if(!data.estatus2){
-                    if(data.errorMessages === 404){
-                        <Redirect to='/notfound' />
-                    }
-                }
                 const historialStorage = JSON.parse(localStorage.getItem('historial'))
                 if (historialStorage !== null) {
                     if (historialStorage.find((item) => { return item.name === data.data.cuenta.name }) !== undefined) {
